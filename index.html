@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>okikho</title>
+  <style>
+    :root {
+      --bg1: #090b10;
+      --bg2: #111622;
+      --bg3: #1a2130;
+      --card: rgba(16, 19, 26, 0.82);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --text: #eef1f6;
+      --muted: #aab3c2;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.52);
+      --portfolio: #3a4454;
+      --portfolio-hover: #4b5870;
+      --telegram: #2da7df;
+      --telegram-hover: #3ab7f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      color: var(--text);
+      background: #000;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(170, 185, 255, 0.10), transparent 18%),
+        radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.06), transparent 14%),
+        radial-gradient(circle at 50% 85%, rgba(120, 140, 210, 0.08), transparent 24%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 58%, var(--bg3));
+      padding: 18px;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 10px rgba(180, 195, 255, 0.65);
+      opacity: 0.65;
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85); opacity: 0.35; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .card {
+      position: relative;
+      width: min(92vw, 420px);
+      min-height: 420px;
+      padding: 34px 24px 28px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.10),
+        transparent 35%,
+        rgba(255,255,255,0.04)
+      );
+      pointer-events: none;
+    }
+
+    .avatar-link {
+      display: block;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nickname {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .portfolio {
+      background: linear-gradient(135deg, var(--portfolio), #222b3a);
+    }
+
+    .portfolio:hover {
+      background: linear-gradient(135deg, var(--portfolio-hover), #2f3a50);
+    }
+
+    .telegram {
+      background: linear-gradient(135deg, var(--telegram), #1d9ad0);
+    }
+
+    .telegram:hover {
+      background: linear-gradient(135deg, var(--telegram-hover), #27b0ea);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        min-height: 400px;
+        padding: 28px 18px 24px;
+      }
+
+      .avatar-link {
+        width: 120px;
+        height: 120px;
+      }
+
+      .nickname {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky"></div>
+
+  <main class="card">
+    <a class="avatar-link" href="image.jpg" target="_blank" rel="noopener noreferrer">
+      <img class="avatar" src="image.jpg" alt="Аватарка" />
+    </a>
+
+    <h1 class="nickname">окихо</h1>
+
+    <div class="buttons">
+      <a class="btn portfolio" href="https://portfolio-ocyho.netlify.app" target="_blank" rel="noopener noreferrer">
+        Portfolio
+      </a>
+
+      <a class="btn telegram" href="https://t.me/ocyho" target="_blank" rel="noopener noreferrer">
+        Telegram
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const sky = document.getElementById('sky');
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createStars(count = 80) {
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = `${rand(0, 100)}vw`;
+        star.style.top = `${rand(0, 100)}vh`;
+        star.style.animationDelay = `${rand(0, 4)}s`;
+        const size = `${rand(1, 2.6)}px`;
+        star.style.width = size;
+        star.style.height = size;
+        star.style.opacity = `${rand(0.25, 0.9)}`;
+        sky.appendChild(star);
+      }
+    }
+
+    createStars();
+  </script>
+</body>
+</html>
